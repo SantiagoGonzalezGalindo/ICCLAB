@@ -38,6 +38,10 @@ cd SantiagoGonzalez
 .
 ├── icc/
 │   ├── build/                      # archivos .class que se generan al compilar
+│   │   ├── app/
+│   │   │   ├── view/
+│   │   │   │   └── Menu.class
+│   │   │   └── Main.class
 │   │   ├── ejercicios/
 │   │   │   └── Menu.class
 │   │   ├── util/
@@ -60,6 +64,10 @@ cd SantiagoGonzalez
 │       │   ├── respaldo.md
 │       │   └── script.sh
 │       └── java/                   # programas en Java
+│           ├── app/                # practica 3
+│           │   ├── view/
+│           │   │   └── Menu.java
+│           │   └── Main.java
 │           ├── ejercicios/         # ejercicios vistos en el laboratorio
 │           │   ├── Menu.java
 │           │   └── TDPrimitivos.java
