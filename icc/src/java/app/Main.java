@@ -19,6 +19,8 @@ public class Main {
         // Objeto para usar las funciones de la practica 2
         Function funciones = new Function();
         int numero;
+        int primero;
+        int segundo;
 
         do {
             Menu.mostrar();
@@ -56,7 +58,18 @@ public class Main {
                     break;
 
                 case 3:
-                    //Ejecutar opción 3.
+                    // Se piden dos numeros y se muestra su maximo comun divisor
+                    System.out.print("Escribe el primer numero: ");
+                    primero = entrada.nextInt();
+                    System.out.print("Escribe el segundo numero: ");
+                    segundo = entrada.nextInt();
+                    // Si los dos son 0 no hay maximo comun divisor
+                    if (primero == 0 && segundo == 0) {
+                        System.out.println("El maximo comun divisor de 0 y 0 no existe");
+                    } else {
+                        System.out.println("El maximo comun divisor de " + primero + " y " + segundo
+                                + " es " + funciones.gcd(primero, segundo));
+                    }
                     break;
 
                 case 0:

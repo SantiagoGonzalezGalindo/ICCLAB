@@ -21,7 +21,7 @@ public class Menu {
         System.out.println("==================================");
         System.out.println("1. Saber si un numero es primo");
         System.out.println("2. Factorial de un numero");
-        System.out.println("3. Opción 3");
+        System.out.println("3. Maximo comun divisor");
         System.out.println("0. Salir");
         System.out.println("==================================");
     }
