@@ -2,6 +2,7 @@ package app;
 
 import java.util.Scanner;
 import app.view.Menu;
+import util.Function;
 
 /**
  * Nombre:      Main.java
@@ -15,6 +16,9 @@ public class Main {
 
         Scanner entrada = new Scanner(System.in);
         int opcion;
+        // Objeto para usar las funciones de la practica 2
+        Function funciones = new Function();
+        int numero;
 
         do {
             Menu.mostrar();
@@ -23,7 +27,14 @@ public class Main {
             switch (opcion) {
 
                 case 1:
-                    //Ejecutar opción 1.
+                    // Se pide un numero y se dice si es primo
+                    System.out.print("Escribe un numero: ");
+                    numero = entrada.nextInt();
+                    if (funciones.isPrime(numero)) {
+                        System.out.println("El " + numero + " es primo");
+                    } else {
+                        System.out.println("El " + numero + " no es primo");
+                    }
                     break;
 
                 case 2:

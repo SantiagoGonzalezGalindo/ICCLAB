@@ -19,7 +19,7 @@ public class Menu {
         System.out.println("\n==================================");
         System.out.println("\tMENU DE FUNCIONES");
         System.out.println("==================================");
-        System.out.println("1. Opción 1");
+        System.out.println("1. Saber si un numero es primo");
         System.out.println("2. Opción 2");
         System.out.println("3. Opción 3");
         System.out.println("0. Salir");
