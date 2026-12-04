@@ -73,11 +73,11 @@ public class Main {
                     break;
 
                 case 0:
-                    //Mensaje de salida.
+                    System.out.println("Gracias por usar el menu de funciones, hasta luego");
                     break;
 
                 default:
-                    //Mensaje de opción no soportada o no válida.
+                    System.out.println("La opcion " + opcion + " no existe, elige una del menu");
             }
 
             if (opcion != 0) {
