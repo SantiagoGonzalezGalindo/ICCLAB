@@ -1,0 +1,47 @@
+package app.view;
+
+import java.util.Scanner;
+
+/**
+ *
+ *
+ */
+public class Menu {
+
+    /**
+     * Primera vista en nuestra aplicación, mostrando un menú con las diferentes
+     * funciones que tienen soporte.
+     */ 
+    public static void mostrar() {
+
+        System.out.println("\n==================================");
+        System.out.println("\tDALE NOMBRE A LA APP");
+        System.out.println("==================================");
+        System.out.println("1. Opción 1");
+        System.out.println("2. Opción 2");
+        System.out.println("3. Opción 3");
+        System.out.println("0. Salir");
+        System.out.println("==================================");
+    }
+
+    /**
+     * Lectura de la opción ingresada por el usuario.
+     *
+     */
+    public static int leerOpcion(Scanner entrada) {
+
+        System.out.print("Selecciona una opción: ");
+        return entrada.nextInt();
+    }
+
+    /**
+     * Espera una cadena lo que provoca una pausa hasta presionar la tecla ENTER.
+     * @param entrada un escaner de lectura previamente creado al iniciar la app.
+     */
+    public static void pausar(Scanner entrada) {
+
+        System.out.println("\nPresiona ENTER para continuar...");
+        entrada.nextLine();
+        entrada.nextLine();
+    }
+}
