@@ -3,8 +3,10 @@ package app.view;
 import java.util.Scanner;
 
 /**
- *
- *
+ * Nombre:      Menu.java
+ * Autor:       Santiago Gonzalez Galindo
+ * Descripcion: Muestra el menu de la app y lee la opcion del usuario.
+ * Fecha:       04/12/2026
  */
 public class Menu {
 
@@ -15,7 +17,7 @@ public class Menu {
     public static void mostrar() {
 
         System.out.println("\n==================================");
-        System.out.println("\tDALE NOMBRE A LA APP");
+        System.out.println("\tMENU DE FUNCIONES");
         System.out.println("==================================");
         System.out.println("1. Opción 1");
         System.out.println("2. Opción 2");

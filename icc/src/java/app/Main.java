@@ -4,8 +4,10 @@ import java.util.Scanner;
 import app.view.Menu;
 
 /**
- *
- *
+ * Nombre:      Main.java
+ * Autor:       Santiago Gonzalez Galindo
+ * Descripcion: Inicia la app y ejecuta la funcion que elige el usuario.
+ * Fecha:       04/12/2026
  **/
 public class Main {
 
