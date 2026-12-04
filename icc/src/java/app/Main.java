@@ -38,7 +38,21 @@ public class Main {
                     break;
 
                 case 2:
-                    //Ejecutar opción 2.
+                    // Se pide un numero y se muestra su factorial
+                    System.out.print("Escribe un numero: ");
+                    numero = entrada.nextInt();
+                    // Los negativos no tienen factorial y despues del 20
+                    // el resultado ya no cabe en un long
+                    if (numero < 0) {
+                        System.out.println("No existe el factorial de un numero negativo");
+                    } else {
+                        if (numero > 20) {
+                            System.out.println("El factorial de " + numero + " es demasiado grande");
+                        } else {
+                            System.out.println("El factorial de " + numero + " es "
+                                    + funciones.factorial(numero));
+                        }
+                    }
                     break;
 
                 case 3:
