@@ -52,4 +52,81 @@ class Cuenta {
         fechaCreacion = "Sin fecha";
         tipo = 'A';
     }
+
+    public void imprimirInfo() {
+        System.out.println("No. de cuenta: " + noCuenta);
+        System.out.println("Titular: " + titular);
+        System.out.println("Saldo: " + saldo);
+        System.out.println("Tipo: " + tipo);
+        System.out.println("Fecha de creacion: " + fechaCreacion);
+    }
+
+    // Solo deposita si la cantidad es positiva
+    public String depositar(double cantidad) {
+        if (cantidad <= 0) {
+            return "La cantidad a depositar debe ser mayor a 0";
+        } else {
+            saldo = saldo + cantidad;
+            return "Deposito exitoso, tu saldo es " + saldo;
+        }
+    }
+
+    // Solo retira si la cantidad es positiva y hay saldo suficiente
+    public String retirar(double cantidad) {
+        if (cantidad <= 0) {
+            return "La cantidad a retirar debe ser mayor a 0";
+        } else {
+            if (cantidad > saldo) {
+                return "Saldo insuficiente, solo tienes " + saldo;
+            } else {
+                saldo = saldo - cantidad;
+                return "Retiro exitoso, tu saldo es " + saldo;
+            }
+        }
+    }
+
+    // getters
+    public String getTitular() {
+        return titular;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public String getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    public char getTipo() {
+        return tipo;
+    }
+
+    public int getNoCuenta() {
+        return noCuenta;
+    }
+
+    // setters
+    public void setTitular(String t) {
+        titular = t;
+    }
+
+    // El saldo solo cambia si no es negativo
+    public void setSaldo(double s) {
+        if (s >= 0) {
+            saldo = s;
+        }
+    }
+
+    public void setFechaCreacion(String f) {
+        fechaCreacion = f;
+    }
+
+    public void setTipo(char tp) {
+        tipo = tp;
+    }
+
+    public void setNoCuenta(int n) {
+        noCuenta = n;
+    }
 }
