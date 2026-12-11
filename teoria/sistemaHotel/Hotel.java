@@ -69,19 +69,21 @@ class Hotel {
         return null;
     }
 
-    public String registrarLlegada(int numero, Huesped h, int noches) {
+    // Regresa true si la habitacion existe y se pudo ocupar
+    public boolean registrarLlegada(int numero, Huesped h, int noches) {
         Habitacion habitacion = buscarHabitacion(numero);
         if (habitacion == null) {
-            return "La habitacion " + numero + " no existe";
+            return false;
         } else {
             return habitacion.ocupar(h, noches);
         }
     }
 
-    public String registrarSalida(int numero) {
+    // Regresa true si la habitacion existe y se pudo liberar
+    public boolean registrarSalida(int numero) {
         Habitacion habitacion = buscarHabitacion(numero);
         if (habitacion == null) {
-            return "La habitacion " + numero + " no existe";
+            return false;
         } else {
             return habitacion.liberar();
         }

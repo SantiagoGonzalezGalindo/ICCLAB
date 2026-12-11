@@ -73,16 +73,46 @@ class Menu {
                 int noches = entrada.nextInt();
 
                 Huesped huesped = new Huesped(nombre, telefono);
-                System.out.println(hotel.registrarLlegada(habitacion.getNumero(), huesped, noches));
+                if (hotel.registrarLlegada(habitacion.getNumero(), huesped, noches)) {
+                    System.out.println("Habitacion " + habitacion.getNumero() + " asignada a " + nombre
+                            + " por " + noches + " noches, total a pagar: " + habitacion.calcularTotal(noches));
+                } else {
+                    System.out.println("No se pudo registrar, las noches deben ser al menos 1");
+                }
             }
         }
     }
 
-    // Registra la salida y muestra lo que se cobra
+    // Calcula lo que se cobra (con o sin descuento) y registra la salida
     private void registrarSalida() {
         Habitacion habitacion = pedirHabitacion();
+
         if (habitacion != null) {
-            System.out.println(hotel.registrarSalida(habitacion.getNumero()));
+            if (!habitacion.estaOcupada()) {
+                System.out.println("La habitacion " + habitacion.getNumero() + " ya estaba libre");
+            } else {
+                System.out.print("Tiene descuento? (1 = Si, 2 = No): ");
+                int conDescuento = entrada.nextInt();
+
+                // El total se calcula antes de liberar, porque al liberar las noches regresan a 0
+                double total;
+                if (conDescuento == 1) {
+                    System.out.print("Porcentaje de descuento: ");
+                    double descuento = entrada.nextDouble();
+                    if (descuento < 0 || descuento > 100) {
+                        System.out.println("Ese descuento no es valido, se cobra completo");
+                    }
+                    total = habitacion.calcularTotal(habitacion.getNoches(), descuento);
+                } else {
+                    total = habitacion.calcularTotal(habitacion.getNoches());
+                }
+                String nombre = habitacion.getHuesped().getNombre();
+
+                if (hotel.registrarSalida(habitacion.getNumero())) {
+                    System.out.println("Salida de " + nombre + " de la habitacion " + habitacion.getNumero()
+                            + ", se cobran " + total);
+                }
+            }
         }
     }
 

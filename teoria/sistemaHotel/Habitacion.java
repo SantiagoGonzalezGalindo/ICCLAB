@@ -109,34 +109,27 @@ class Habitacion {
         }
     }
 
-    // Solo se ocupa si esta libre y las noches son al menos 1
-    public String ocupar(Huesped h, int n) {
-        if (ocupada) {
-            return "La habitacion " + numero + " ya esta ocupada";
+    // Solo se ocupa si esta libre y las noches son al menos 1, regresa si se pudo
+    public boolean ocupar(Huesped h, int n) {
+        if (!ocupada && n >= 1) {
+            ocupada = true;
+            huesped = h;
+            noches = n;
+            return true;
         } else {
-            if (n < 1) {
-                return "Las noches deben ser al menos 1";
-            } else {
-                ocupada = true;
-                huesped = h;
-                noches = n;
-                return "Habitacion " + numero + " asignada a " + h.getNombre()
-                        + " por " + n + " noches, total a pagar: " + calcularTotal(n);
-            }
+            return false;
         }
     }
 
-    // Solo se libera si estaba ocupada, y se regresa lo que se cobra
-    public String liberar() {
-        if (!ocupada) {
-            return "La habitacion " + numero + " ya estaba libre";
-        } else {
-            double total = calcularTotal(noches);
-            String nombre = huesped.getNombre();
+    // Solo se libera si estaba ocupada, regresa si se pudo
+    public boolean liberar() {
+        if (ocupada) {
             ocupada = false;
             huesped = null;
             noches = 0;
-            return "Salida de " + nombre + " de la habitacion " + numero + ", se cobran " + total;
+            return true;
+        } else {
+            return false;
         }
     }
 
