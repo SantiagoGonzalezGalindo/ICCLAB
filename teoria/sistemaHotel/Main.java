@@ -1,7 +1,7 @@
 /**
  * Nombre:      Main.java
  * Autor:       Santiago Gonzalez Galindo
- * Descripcion: Prueba los constructores del proyecto e inicia el menu del hotel.
+ * Descripcion: Prueba los constructores y metodos del proyecto e inicia el menu del hotel.
  * Fecha:       05/12/2026
  */
 
@@ -44,6 +44,30 @@ class Main {
 
         System.out.println("Huesped 3 (con todos los datos)");
         huesped3.imprimirInfo();
+        System.out.println();
+
+        // Pruebas de los metodos de Habitacion
+        Habitacion habitacion = new Habitacion(301, 'D');
+        System.out.println("getNumero(): " + habitacion.getNumero());
+        System.out.println("getPrecioNoche(): " + habitacion.getPrecioNoche());
+
+        habitacion.setPrecioNoche(900.0);
+        System.out.println("Precio despues de setPrecioNoche(900.0): " + habitacion.getPrecioNoche());
+        habitacion.setPrecioNoche(-50.0);
+        System.out.println("Precio despues de setPrecioNoche(-50.0): " + habitacion.getPrecioNoche());
+        System.out.println();
+
+        System.out.println("ocupar(huesped3, 2) regresa: " + habitacion.ocupar(huesped3, 2));
+        System.out.println("ocupar(huesped2, 1) regresa: " + habitacion.ocupar(huesped2, 1));
+        System.out.println("calcularTotal(2) regresa: " + habitacion.calcularTotal(2));
+        System.out.println("calcularTotal(2, 10) regresa: " + habitacion.calcularTotal(2, 10));
+        habitacion.imprimirInfo();
+        System.out.println();
+
+        System.out.println("liberar() regresa: " + habitacion.liberar());
+        System.out.println("liberar() otra vez regresa: " + habitacion.liberar());
+        System.out.println("ocupar(huesped2, 0) regresa: " + habitacion.ocupar(huesped2, 0));
+        habitacion.imprimirInfo();
 
         // Menu del hotel
         Hotel hotel = new Hotel("HOTEL CENTRAL");
