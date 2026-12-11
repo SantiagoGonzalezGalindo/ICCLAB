@@ -60,3 +60,31 @@ FIN
 ```
 
 Lo probe con el ejemplo del entregable: con N = 4 la suma va 3, 9, 18 y 30, y muestra 30. Si N es 0 o negativo, el ciclo no se hace y muestra 0.
+
+## Nombre de la estacion
+
+Uso un Switch sobre el numero. Cada `CASO` le pone a `nombre` la estacion que le corresponde, y si el numero no es 1, 2, 3 ni 4, cae en `DE OTRO MODO` y queda "Estacion invalida". Al final muestro `nombre`.
+
+```
+Algoritmo: Nombre de la estacion
+Entrada: Un numero entero estacion (1 a 4)
+Salida: El nombre de la estacion
+
+INICIO
+    Switch estacion HACER
+        CASO 1:
+            nombre ← "Primavera"
+        CASO 2:
+            nombre ← "Verano"
+        CASO 3:
+            nombre ← "Otono"
+        CASO 4:
+            nombre ← "Invierno"
+        DE OTRO MODO:
+            nombre ← "Estacion invalida"
+    FIN Switch
+    MOSTRAR nombre
+FIN
+```
+
+Por ejemplo, con 2 muestra "Verano" y con 7 muestra "Estacion invalida".
