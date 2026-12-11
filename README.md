@@ -78,8 +78,11 @@ cd SantiagoGonzalez
 │   ├── diagrama_buscador.png
 │   ├── diagrama_menu.png
 │   └── evidenciaP01.jpg
-├── tareas/                         # tareas escaneadas en PDF
-│   └── Tarea_01.pdf
+├── tareas/                         # tareas de la ayudantia de teoria
+│   ├── Tarea_01.pdf
+│   ├── Tarea_02/                   # diagramas de flujo y pseudocodigo
+│   ├── Entregable_01/              # pseudocodigo con For y Switch
+│   └── Entregable_02/              # pseudocodigos pasados a Java
 ├── teoria/                         # tareas de la clase de teoria
 │   ├── sistemaHotel/               # proyecto personal
 │   ├── tarea1OperadorPuntoAtributo/
@@ -100,7 +103,7 @@ cd SantiagoGonzalez
 - `build/` Archivos generados durante la compilación.
 - `resources/` Archivos que no son código, pero que usan los programas, como imágenes o datos.
 - `img/` Imagenes de las practicas, como las evidencias y los diagramas de flujo.
-- `tareas/` Tareas de la materia, escaneadas en PDF.
+- `tareas/` Tareas de la ayudantia de teoria. La Tarea 1 esta escaneada en PDF; las demas estan en Markdown, con sus imagenes o sus archivos .java.
 - `teoria/` Tareas de la clase de teoria, cada una en su carpeta con sus archivos .java y .class; tambien estan el proyecto personal (`sistemaHotel/`) y la tarea examen.
 
 
