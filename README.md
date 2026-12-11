@@ -88,6 +88,7 @@ cd SantiagoGonzalez
 │   ├── tarea4Encapsulacion/
 │   ├── tarea5MetodoConstructor/
 │   ├── tarea6ConstructoresMenu/
+│   ├── tarea7Metodos/
 │   └── tareaExamen1/               # ensayo de la tarea examen 1
 └── README.md
 ```
