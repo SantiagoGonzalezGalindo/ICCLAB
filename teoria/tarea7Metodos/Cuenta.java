@@ -105,6 +105,16 @@ class Cuenta {
         }
     }
 
+    // Igual que el otro depositar, pero tambien muestra el concepto del deposito
+    public boolean depositar(double cantidad, String concepto) {
+        if (depositar(cantidad)) {
+            System.out.println("Deposito por: " + concepto);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     // Solo retira si la cantidad es mayor a 0 y hay saldo suficiente
     public boolean retirar(double cantidad) {
         if (cantidad > 0 && tieneSaldoSuficiente(cantidad)) {
