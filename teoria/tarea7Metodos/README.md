@@ -2,6 +2,20 @@
 
 Aqui sigo con el sistema bancario de la tarea 6, con una sola cuenta y las mismas tres clases: `Cuenta`, `Menu` y `Main`. Antes de programar cada metodo primero escribi aqui su firma y su pseudocodigo, y ya despues lo pase a Java.
 
+## Como compilarlo y correrlo
+
+Dentro de la carpeta `teoria/tarea7Metodos`:
+
+```
+javac *.java
+```
+
+```
+java Main
+```
+
+Primero salen las pruebas de los metodos y luego el menu.
+
 ## Sobre la firma
 
 En las notas de clase vimos que la firma de un metodo es solo su nombre y sus parametros (cuantos son, de que tipo y en que orden), por ejemplo `depositar(double)`. No cuenta si es `public` o `private`, lo que regresa ni como se llaman los parametros. Por eso en las tablas puse la firma y aparte como queda escrito el metodo en Java.
@@ -266,3 +280,39 @@ FIN
 ```
 
 El menu nunca le cambia nada a la cuenta directamente: todo lo hace con los metodos de `Cuenta`, y con el `boolean` que regresan sabe si avisar que se pudo o que no.
+
+## Pruebas en Main
+
+En `Main` creo una cuenta con el constructor de todos los atributos y voy probando, en orden: `imprimirInfo()`, `getTitular()` y `getSaldo()`, `setTitular()`, las dos versiones de `depositar()`, un retiro que si se puede, uno mayor al saldo, depositos de -100 y de 0, `tieneSaldoSuficiente()` con una cantidad que alcanza y otra que no, y al final otra vez `imprimirInfo()`. En cada una imprimo lo que regresa el metodo y el saldo, para ver que cuando algo no se puede hacer el saldo no cambia. Despues de las pruebas empieza el menu.
+
+## Analisis de metodos
+
+**1. Que es un metodo y para que sirve?**
+Es un pedazo de codigo dentro de una clase que hace una tarea en especifico, como depositar o mostrar los datos. Sirve para tener el programa ordenado por partes y poder usar esa tarea las veces que haga falta sin volver a escribirla.
+
+**2. Que forma la firma de un metodo?**
+Su nombre y sus parametros: cuantos son, de que tipo y en que orden van. Si es `public` o `private`, lo que regresa y el nombre de los parametros no son parte de la firma.
+
+**3. Que diferencia hay entre parametros y argumentos?**
+Los parametros son las variables que pones en el metodo para recibir los datos, como `cantidad` en `depositar(double cantidad)`. Los argumentos son los valores que le mandas cuando lo llamas, como el `500.0` en `cuenta.depositar(500.0)`.
+
+**4. Que diferencia hay entre un metodo void y uno que regresa algo?**
+Uno `void` hace algo pero no regresa nada, como `imprimirInfo()`, que solo muestra los datos. Uno que regresa algo termina con `return` y ese valor lo puedes guardar o usar, como `getSaldo()`, que regresa un `double`, o `retirar()`, que te dice si se pudo hacer el retiro.
+
+**5. Que es la sobrecarga de metodos?**
+Es tener en una clase varios metodos que se llaman igual pero con parametros distintos (en cuantos son, su tipo o su orden). Aqui es `depositar(double)` y `depositar(double, String)`.
+
+**6. Que ventajas tiene encapsular los atributos?**
+Que desde otra clase no se puede poner cualquier valor, como un saldo negativo, porque todo cambio pasa por un metodo que lo revisa. Ademas tu decides que se puede ver y que se puede cambiar.
+
+**7. Por que no conviene cambiar el saldo directamente?**
+Porque te saltarias las revisiones, por ejemplo podrias retirar mas de lo que hay o depositar algo negativo. Si el saldo solo cambia con `depositar` y `retirar`, siempre se revisa que la operacion tenga sentido.
+
+**8. Por que las operaciones van en Cuenta y no en Menu?**
+Porque depositar y retirar son cosas que hace la cuenta con sus propios datos, y el menu solo pide datos y muestra mensajes. Asi, si otra clase usa la cuenta, las revisiones siguen ahi, y si cambio el menu no tengo que tocar la cuenta.
+
+**9. Que diferencia hay entre un getter y un setter?**
+El getter te deja ver lo que tiene un atributo sin cambiarlo. El setter recibe un valor y lo guarda en el atributo, y casi siempre es `void`.
+
+**10. Que ventajas tiene hacer el pseudocodigo antes de programar?**
+Te deja pensar primero que recibe el metodo, que pasos hace y que regresa, sin preocuparte todavia por como se escribe en Java. Asi te das cuenta antes de los casos que tienes que revisar y despues es mas facil programarlo.
