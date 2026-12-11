@@ -8,9 +8,16 @@ import java.util.Scanner;
  */
 
 class Menu {
+    private Scanner entrada;
+    private Hotel hotel;
+
+    public Menu(Hotel h) {
+        entrada = new Scanner(System.in);
+        hotel = h;
+    }
 
     // Muestra las opciones del menu con el nombre del hotel
-    public static void mostrar(Hotel hotel) {
+    private void mostrarMenu() {
         System.out.println();
         System.out.println("====== " + hotel.getNombre() + " ======");
         System.out.println("1. Ver todas las habitaciones");
@@ -22,36 +29,39 @@ class Menu {
         System.out.println("==============================");
     }
 
-    // Lee la opcion que escribe el usuario
-    public static int leerOpcion(Scanner entrada) {
+    // Pide la opcion y la regresa
+    private int capturarOpcion() {
         System.out.print("Selecciona una opcion: ");
         return entrada.nextInt();
     }
 
-    // Pide un numero de habitacion y muestra su informacion
-    public static void opcionConsultar(Scanner entrada, Hotel hotel) {
+    // Pide un numero de habitacion y la regresa, o regresa null si no existe
+    private Habitacion pedirHabitacion() {
         System.out.print("Numero de habitacion: ");
         int numero = entrada.nextInt();
         Habitacion habitacion = hotel.buscarHabitacion(numero);
         if (habitacion == null) {
             System.out.println("La habitacion " + numero + " no existe");
-        } else {
+        }
+        return habitacion;
+    }
+
+    // Muestra la informacion de una habitacion
+    private void consultarHabitacion() {
+        Habitacion habitacion = pedirHabitacion();
+        if (habitacion != null) {
             habitacion.imprimirInfo();
         }
     }
 
-    // Pide la habitacion y los datos del huesped, y registra su llegada
-    public static void opcionLlegada(Scanner entrada, Hotel hotel) {
-        System.out.print("Numero de habitacion: ");
-        int numero = entrada.nextInt();
-        Habitacion habitacion = hotel.buscarHabitacion(numero);
+    // Pide los datos del huesped y registra su llegada
+    private void registrarLlegada() {
+        Habitacion habitacion = pedirHabitacion();
 
         // Antes de pedir los datos se revisa que la habitacion exista y este libre
-        if (habitacion == null) {
-            System.out.println("La habitacion " + numero + " no existe");
-        } else {
+        if (habitacion != null) {
             if (habitacion.estaOcupada()) {
-                System.out.println("La habitacion " + numero + " ya esta ocupada");
+                System.out.println("La habitacion " + habitacion.getNumero() + " ya esta ocupada");
             } else {
                 // Se limpia el enter que quedo al leer el numero
                 entrada.nextLine();
@@ -63,15 +73,48 @@ class Menu {
                 int noches = entrada.nextInt();
 
                 Huesped huesped = new Huesped(nombre, telefono);
-                System.out.println(hotel.registrarLlegada(numero, huesped, noches));
+                System.out.println(hotel.registrarLlegada(habitacion.getNumero(), huesped, noches));
             }
         }
     }
 
-    // Pide la habitacion, registra la salida y muestra lo que se cobra
-    public static void opcionSalida(Scanner entrada, Hotel hotel) {
-        System.out.print("Numero de habitacion: ");
-        int numero = entrada.nextInt();
-        System.out.println(hotel.registrarSalida(numero));
+    // Registra la salida y muestra lo que se cobra
+    private void registrarSalida() {
+        Habitacion habitacion = pedirHabitacion();
+        if (habitacion != null) {
+            System.out.println(hotel.registrarSalida(habitacion.getNumero()));
+        }
+    }
+
+    // Repite el menu hasta que se elige la opcion 6
+    public void ejecutar() {
+        int opcion;
+        do {
+            mostrarMenu();
+            opcion = capturarOpcion();
+
+            switch (opcion) {
+                case 1:
+                    hotel.mostrarHabitaciones();
+                    break;
+                case 2:
+                    System.out.println("Hay " + hotel.contarLibres() + " habitaciones libres");
+                    break;
+                case 3:
+                    consultarHabitacion();
+                    break;
+                case 4:
+                    registrarLlegada();
+                    break;
+                case 5:
+                    registrarSalida();
+                    break;
+                case 6:
+                    System.out.println("Gracias por usar el sistema del hotel, hasta luego");
+                    break;
+                default:
+                    System.out.println("La opcion " + opcion + " no existe, elige una del 1 al 6");
+            }
+        } while (opcion != 6);
     }
 }

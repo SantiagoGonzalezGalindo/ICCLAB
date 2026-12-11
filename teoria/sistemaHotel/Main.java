@@ -1,5 +1,3 @@
-import java.util.Scanner;
-
 /**
  * Nombre:      Main.java
  * Autor:       Santiago Gonzalez Galindo
@@ -48,36 +46,8 @@ class Main {
         huesped3.imprimirInfo();
 
         // Menu del hotel
-        Scanner entrada = new Scanner(System.in);
         Hotel hotel = new Hotel("HOTEL CENTRAL");
-        int opcion;
-
-        do {
-            Menu.mostrar(hotel);
-            opcion = Menu.leerOpcion(entrada);
-
-            switch (opcion) {
-                case 1:
-                    hotel.mostrarHabitaciones();
-                    break;
-                case 2:
-                    System.out.println("Hay " + hotel.contarLibres() + " habitaciones libres");
-                    break;
-                case 3:
-                    Menu.opcionConsultar(entrada, hotel);
-                    break;
-                case 4:
-                    Menu.opcionLlegada(entrada, hotel);
-                    break;
-                case 5:
-                    Menu.opcionSalida(entrada, hotel);
-                    break;
-                case 6:
-                    System.out.println("Gracias por usar el sistema del hotel, hasta luego");
-                    break;
-                default:
-                    System.out.println("La opcion " + opcion + " no existe, elige una del 1 al 6");
-            }
-        } while (opcion != 6);
+        Menu menu = new Menu(hotel);
+        menu.ejecutar();
     }
 }
