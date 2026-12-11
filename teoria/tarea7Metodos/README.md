@@ -154,3 +154,115 @@ INICIO nombreTipo()
     FIN SEGUN
 FIN
 ```
+
+## Clase Menu: firmas y pseudocodigos
+
+`Menu` tiene dos atributos `private`: el `Scanner` para leer lo que escribe el usuario y la cuenta con la que se trabaja (que es `null` hasta que se crea con la opcion 1). Como ya los tiene guardados, sus metodos no necesitan parametros. Su constructor `public Menu()` crea el `Scanner` y deja la cuenta en `null`.
+
+Solo `ejecutar` es `public`, porque es el unico que se llama desde `Main`. Los demas los deje `private` porque solo los usa el mismo menu.
+
+| Identificador | Parametros | Retorno | Acceso | Firma | Como queda en Java | Que hace |
+|---|---|---|---|---|---|---|
+| `mostrarMenu` | ninguno | `void` | `private` | `mostrarMenu()` | `private void mostrarMenu()` | Muestra las 5 opciones. |
+| `capturarOpcion` | ninguno | `int` | `private` | `capturarOpcion()` | `private int capturarOpcion()` | Pide la opcion y la regresa. |
+| `hayCuenta` | ninguno | `boolean` | `private` | `hayCuenta()` | `private boolean hayCuenta()` | Revisa si ya hay cuenta y si no, avisa. |
+| `crearCuenta` | ninguno | `void` | `private` | `crearCuenta()` | `private void crearCuenta()` | Pide los datos y crea la cuenta. |
+| `consultarCuenta` | ninguno | `void` | `private` | `consultarCuenta()` | `private void consultarCuenta()` | Muestra la cuenta con `imprimirInfo()`. |
+| `realizarDeposito` | ninguno | `void` | `private` | `realizarDeposito()` | `private void realizarDeposito()` | Pide la cantidad y deposita. |
+| `realizarRetiro` | ninguno | `void` | `private` | `realizarRetiro()` | `private void realizarRetiro()` | Pide la cantidad y retira. |
+| `ejecutar` | ninguno | `void` | `public` | `ejecutar()` | `public void ejecutar()` | Hace que funcione todo el menu. |
+
+`mostrarMenu` solo imprime las opciones del 1 al 5. `capturarOpcion` imprime "Selecciona una opcion: ", lee un numero con el `Scanner` y lo regresa.
+
+`hayCuenta` lo agregue yo porque consultar, depositar y retirar tienen que revisar primero que ya exista la cuenta, y asi no repito el mismo `if` tres veces.
+
+### Pseudocodigo de ejecutar
+
+```
+INICIO ejecutar()
+    HACER
+        mostrarMenu()
+        opcion <- capturarOpcion()
+        SEGUN opcion
+            1: crearCuenta()
+            2: consultarCuenta()
+            3: realizarDeposito()
+            4: realizarRetiro()
+            5: MOSTRAR "Gracias por usar el sistema bancario, hasta luego"
+            otro: MOSTRAR "La opcion no existe, elige una del 1 al 5"
+        FIN SEGUN
+    MIENTRAS opcion != 5
+FIN
+```
+
+### Pseudocodigo de crearCuenta
+
+Uso el constructor que recibe todos los atributos, porque el menu pide todos los datos.
+
+```
+INICIO crearCuenta()
+    PEDIR titular
+    PEDIR noCuenta
+    PEDIR saldo
+    PEDIR fecha
+    PEDIR opcionTipo (1 = Ahorro, 2 = Cheques, 3 = Nomina)
+    SEGUN opcionTipo
+        2: tipo <- 'C'
+        3: tipo <- 'N'
+        otro: tipo <- 'A'
+    FIN SEGUN
+    SI opcionTipo no es 1, 2 ni 3 ENTONCES
+        MOSTRAR "Ese tipo no existe, la cuenta queda como Ahorro"
+    FIN SI
+    SI saldo < 0 ENTONCES
+        MOSTRAR "El saldo no puede ser negativo, la cuenta empieza en 0"
+    FIN SI
+    cuenta <- nueva Cuenta(titular, saldo, fecha, tipo, noCuenta)
+    MOSTRAR "Cuenta creada"
+FIN
+```
+
+### Pseudocodigo de realizarDeposito
+
+El usuario decide si le pone concepto o no, y dependiendo de eso se usa una version de `depositar` o la otra.
+
+```
+INICIO realizarDeposito()
+    SI hayCuenta() ENTONCES
+        PEDIR cantidad
+        PEDIR conConcepto (1 = Si, 2 = No)
+        SI conConcepto = 1 ENTONCES
+            PEDIR concepto
+            exito <- cuenta.depositar(cantidad, concepto)
+        SINO
+            exito <- cuenta.depositar(cantidad)
+        FIN SI
+        SI exito ENTONCES
+            MOSTRAR "Deposito exitoso, tu saldo es " + cuenta.getSaldo()
+        SINO
+            MOSTRAR "No se pudo depositar, la cantidad debe ser mayor a 0"
+        FIN SI
+    FIN SI
+FIN
+```
+
+### Pseudocodigo de realizarRetiro
+
+```
+INICIO realizarRetiro()
+    SI hayCuenta() ENTONCES
+        PEDIR cantidad
+        SI cuenta.retirar(cantidad) ENTONCES
+            MOSTRAR "Retiro exitoso, tu saldo es " + cuenta.getSaldo()
+        SINO
+            SI cantidad <= 0 ENTONCES
+                MOSTRAR "No se pudo retirar, la cantidad debe ser mayor a 0"
+            SINO
+                MOSTRAR "No se pudo retirar, saldo insuficiente"
+            FIN SI
+        FIN SI
+    FIN SI
+FIN
+```
+
+El menu nunca le cambia nada a la cuenta directamente: todo lo hace con los metodos de `Cuenta`, y con el `boolean` que regresan sabe si avisar que se pudo o que no.
