@@ -124,4 +124,26 @@ class Cuenta {
             return false;
         }
     }
+
+    // Regresa el nombre completo del tipo de cuenta
+    private String nombreTipo() {
+        switch (tipo) {
+            case 'A':
+                return "Ahorro";
+            case 'C':
+                return "Cheques";
+            case 'N':
+                return "Nomina";
+            default:
+                return "Sin tipo";
+        }
+    }
+
+    public void imprimirInfo() {
+        System.out.println("Titular: " + titular);
+        System.out.println("No. de cuenta: " + noCuenta);
+        System.out.println("Fecha de creacion: " + fechaCreacion);
+        System.out.println("Tipo: " + nombreTipo());
+        System.out.println("Saldo: " + saldo);
+    }
 }
