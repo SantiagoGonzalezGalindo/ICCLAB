@@ -89,4 +89,29 @@ class Cuenta {
             tipo = tp;
         }
     }
+
+    // Regresa true si el saldo alcanza para la cantidad, no cambia nada
+    public boolean tieneSaldoSuficiente(double cantidad) {
+        return saldo >= cantidad;
+    }
+
+    // Solo deposita si la cantidad es mayor a 0
+    public boolean depositar(double cantidad) {
+        if (cantidad > 0) {
+            saldo = saldo + cantidad;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    // Solo retira si la cantidad es mayor a 0 y hay saldo suficiente
+    public boolean retirar(double cantidad) {
+        if (cantidad > 0 && tieneSaldoSuficiente(cantidad)) {
+            saldo = saldo - cantidad;
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
