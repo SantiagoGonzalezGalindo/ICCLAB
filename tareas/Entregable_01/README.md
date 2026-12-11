@@ -40,3 +40,23 @@ Los dos regresan **"F"**. El algoritmo no revisa que el numero este entre 0 y 10
 
 **Que ventaja tiene usar Switch en lugar de SI-ENTONCES para este problema?**
 Con Switch se revisa `n` una sola vez y se salta directo al caso que le toca. Con SI-ENTONCES habria que ir preguntando una por una (`n = 10?`, `n = 9?`, `n = 8?`...) hasta encontrar la buena. Ademas, como cada calificacion es un valor exacto, con Switch se lee mas claro cual letra le toca a cada una.
+
+## Suma de los primeros N multiplos de 3
+
+Como el i-esimo multiplo de 3 es `3 * i`, recorro `i` desde 1 hasta `N` y en cada vuelta le sumo `3 * i` a `suma`, que empieza en 0. Al final muestro la suma.
+
+```
+Algoritmo: Suma de los primeros N multiplos de 3
+Entrada: Un numero entero N
+Salida: La suma de los primeros N multiplos de 3
+
+INICIO
+    suma ← 0
+    PARA i ← 1 HASTA N HACER
+        suma ← suma + 3 * i
+    FIN PARA
+    MOSTRAR "La suma es", suma
+FIN
+```
+
+Lo probe con el ejemplo del entregable: con N = 4 la suma va 3, 9, 18 y 30, y muestra 30. Si N es 0 o negativo, el ciclo no se hace y muestra 0.
