@@ -24,3 +24,19 @@ No muestra nada. El ciclo va de `i = 1` hasta `N = 0`, y como 1 ya es mayor que 
 
 **Con toda la informacion, conoces el algoritmo?**
 Si, es la sucesion de Fibonacci: 0, 1, 1, 2, 3, 5, 8, 13, ..., donde cada numero es la suma de los dos que van antes.
+
+## Algoritmo Misterioso 2
+
+**Que hace el algoritmo?**
+Convierte una calificacion del 0 al 10 en una letra: 10 es "A", 9 es "B", 8 es "C", 7 es "D", 6 es "E", y cualquier otro valor cae en el `si no` y es "F". O sea, del 5 para abajo es "F", que seria como reprobado.
+
+**Que valor regresa si n = 8? Y si n = 5? Y si n = 10?**
+- Con n = 8 regresa **"C"**, porque entra en el `caso 8`.
+- Con n = 5 regresa **"F"**, porque no hay `caso 5` y se va al `si no`.
+- Con n = 10 regresa **"A"**, porque entra en el `caso 10`.
+
+**Que ocurre si n = 11? Y si n = -1?**
+Los dos regresan **"F"**. El algoritmo no revisa que el numero este entre 0 y 10, asi que cualquier valor que no sea 6, 7, 8, 9 o 10 se va al `si no`. Con -1 tiene sentido que salga "F", pero con 11 sale "F" aunque seria una calificacion mas alta que 10, y eso esta mal. Para arreglarlo habria que revisar antes que `n` este entre 0 y 10 y, si no, avisar que la calificacion no es valida.
+
+**Que ventaja tiene usar Switch en lugar de SI-ENTONCES para este problema?**
+Con Switch se revisa `n` una sola vez y se salta directo al caso que le toca. Con SI-ENTONCES habria que ir preguntando una por una (`n = 10?`, `n = 9?`, `n = 8?`...) hasta encontrar la buena. Ademas, como cada calificacion es un valor exacto, con Switch se lee mas claro cual letra le toca a cada una.
