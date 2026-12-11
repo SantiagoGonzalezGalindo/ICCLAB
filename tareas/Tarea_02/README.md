@@ -69,3 +69,36 @@ FIN
 ```
 
 Por ejemplo, con n = 4 el ciclo hace 1 * 1 = 1, 1 * 2 = 2, 2 * 3 = 6 y 6 * 4 = 24, y muestra 24.
+
+## Analisis de pseudocodigos
+
+### Algoritmo 7
+
+Es un algoritmo secuencial: no tiene condiciones ni ciclos, solo le va haciendo operaciones a `x` una tras otra. Fui siguiendo el valor de `x` en cada linea:
+
+| Linea | Instruccion | Valor de x |
+|---|---|---|
+| 1 | x ← 10 | 10 |
+| 2 | x ← x + 5 | 15 |
+| 3 | x ← x * 2 | 30 |
+| 4 | x ← x - 8 | 22 |
+| 5 | x ← x / 2 | 11 |
+| 6 | x ← x + 3 | 14 |
+| 7 | x ← x - 4 | 10 |
+
+El valor final de `x` es **10**, el mismo con el que empezo.
+
+### Algoritmo 8 (Misterioso)
+
+Recorre los numeros del 1 al 6. Si el numero es par lo suma a `resultado` y si es impar lo resta, o sea que calcula -1 + 2 - 3 + 4 - 5 + 6. Lo fui siguiendo vuelta por vuelta:
+
+| i | Par o impar | Operacion | resultado |
+|---|---|---|---|
+| 1 | impar | 0 - 1 | -1 |
+| 2 | par | -1 + 2 | 1 |
+| 3 | impar | 1 - 3 | -2 |
+| 4 | par | -2 + 4 | 2 |
+| 5 | impar | 2 - 5 | -3 |
+| 6 | par | -3 + 6 | 3 |
+
+Cuando `i` llega a 7 ya no se cumple `i <= 6` y el ciclo termina. El valor final de `resultado` es **3**. Tiene sentido, porque cada pareja (impar, par) suma 1: (-1 + 2), (-3 + 4) y (-5 + 6), y son tres parejas.
