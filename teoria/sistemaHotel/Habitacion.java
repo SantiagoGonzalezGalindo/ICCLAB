@@ -98,6 +98,17 @@ class Habitacion {
         return precioNoche * n;
     }
 
+    // Igual que el otro calcularTotal, pero con un descuento en porcentaje (de 0 a 100)
+    public double calcularTotal(int n, double descuento) {
+        double total = calcularTotal(n);
+        // Si el descuento no tiene sentido se cobra completo
+        if (descuento < 0 || descuento > 100) {
+            return total;
+        } else {
+            return total - total * descuento / 100;
+        }
+    }
+
     // Solo se ocupa si esta libre y las noches son al menos 1
     public String ocupar(Huesped h, int n) {
         if (ocupada) {
